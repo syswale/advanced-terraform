@@ -1,4 +1,16 @@
+# Terraform working data and state (state can contain secrets)
 .terraform/
 *.tfstate
-*.tfstate.backup
-.terraform.lock.hcl
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Secret variable files, if you ever add one
+*.secret.tfvars
+
+# Note: .terraform.lock.hcl is committed on purpose (it pins provider versions and hashes).
