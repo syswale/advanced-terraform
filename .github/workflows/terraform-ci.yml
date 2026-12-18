@@ -32,3 +32,37 @@ jobs:
       - name: Validate
         working-directory: envs/${{ matrix.env }}
         run: terraform validate
+
+  plan:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # lets this job request a short-lived OIDC token from GitHub
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [dev, prod]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get temporary AWS credentials through OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Show who CI is
+        run: aws sts get-caller-identity --query Arn --output text
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.15.6"
+
+      - name: Init (S3 backend)
+        working-directory: envs/${{ matrix.env }}
+        run: terraform init -input=false
+
+      - name: Plan
+        working-directory: envs/${{ matrix.env }}
+        run: terraform plan -input=false -lock-timeout=60s -no-color
