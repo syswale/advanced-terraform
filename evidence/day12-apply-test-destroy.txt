@@ -1,0 +1,693 @@
+olawale@DESKTOP-1SGIL4J /tmp/bedrock-check
+ % cd ~/advanced-terraform/envs/dev
+terraform init -input=false
+terraform plan -out=dev.tfplan
+terraform apply dev.tfplan
+terraform output
+Initializing modules...
+Initializing provider plugins found in the configuration...
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v6.75.0
+
+Initializing the backend...
+
+Successfully configured the backend "s3"! Terraform will automatically
+use this backend unless the backend configuration changes.
+
+
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following
+symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.vpc.aws_internet_gateway.this will be created
+  + resource "aws_internet_gateway" "this" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + owner_id = (known after apply)
+      + region   = "us-east-1"
+      + tags     = {
+          + "Name" = "advanced-terraform-dev-igw"
+        }
+      + tags_all = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "advanced-terraform-dev-igw"
+          + "Project"     = "advanced-terraform"
+        }
+      + vpc_id   = (known after apply)
+    }
+
+  # module.vpc.aws_route_table.public will be created
+  + resource "aws_route_table" "public" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-east-1"
+      + route            = [
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + gateway_id                 = (known after apply)
+                # (12 unchanged attributes hidden)
+            },
+        ]
+      + tags             = {
+          + "Name" = "advanced-terraform-dev-public-rt"
+        }
+      + tags_all         = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "advanced-terraform-dev-public-rt"
+          + "Project"     = "advanced-terraform"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.public["a"] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.public["b"] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.public["a"] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.10.1.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "advanced-terraform-dev-public-a"
+          + "Tier" = "public"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "advanced-terraform-dev-public-a"
+          + "Project"     = "advanced-terraform"
+          + "Tier"        = "public"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.public["b"] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.10.2.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "advanced-terraform-dev-public-b"
+          + "Tier" = "public"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "advanced-terraform-dev-public-b"
+          + "Project"     = "advanced-terraform"
+          + "Tier"        = "public"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_vpc.this will be created
+  + resource "aws_vpc" "this" {
+      + arn                                  = (known after apply)
+      + cidr_block                           = "10.10.0.0/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_dns_hostnames                 = true
+      + enable_dns_support                   = true
+      + enable_network_address_usage_metrics = (known after apply)
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + network_firewall_association         = (known after apply)
+      + owner_id                             = (known after apply)
+      + region                               = "us-east-1"
+      + tags                                 = {
+          + "Name" = "advanced-terraform-dev"
+        }
+      + tags_all                             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "advanced-terraform-dev"
+          + "Project"     = "advanced-terraform"
+        }
+    }
+
+Plan: 7 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + internet_gateway_id = (known after apply)
+  + public_subnet_ids   = {
+      + a = (known after apply)
+      + b = (known after apply)
+    }
+  + vpc_id              = (known after apply)
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: dev.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "dev.tfplan"
+Releasing state lock. This may take a few moments...
+module.vpc.aws_vpc.this: Creating...
+module.vpc.aws_vpc.this: Creation complete after 5s [id=vpc-063b134ae507e0d1d]
+module.vpc.aws_internet_gateway.this: Creating...
+module.vpc.aws_subnet.public["b"]: Creating...
+module.vpc.aws_subnet.public["a"]: Creating...
+module.vpc.aws_internet_gateway.this: Creation complete after 2s [id=igw-04b3c61ca2463edcf]
+module.vpc.aws_route_table.public: Creating...
+module.vpc.aws_route_table.public: Creation complete after 2s [id=rtb-0956a4783cec1ed77]
+module.vpc.aws_subnet.public["b"]: Still creating... [00m10s elapsed]
+module.vpc.aws_subnet.public["a"]: Still creating... [00m10s elapsed]
+module.vpc.aws_subnet.public["a"]: Creation complete after 13s [id=subnet-07c6143bde5ff7a12]
+module.vpc.aws_subnet.public["b"]: Creation complete after 13s [id=subnet-0f57256072720443b]
+module.vpc.aws_route_table_association.public["a"]: Creating...
+module.vpc.aws_route_table_association.public["b"]: Creating...
+module.vpc.aws_route_table_association.public["b"]: Creation complete after 1s [id=rtbassoc-00f7544ff902d579b]
+module.vpc.aws_route_table_association.public["a"]: Creation complete after 1s [id=rtbassoc-011b46e8bcc9c6cb5]
+Releasing state lock. This may take a few moments...
+
+Apply complete! Resources: 7 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+internet_gateway_id = "igw-04b3c61ca2463edcf"
+public_subnet_ids = {
+  "a" = "subnet-07c6143bde5ff7a12"
+  "b" = "subnet-0f57256072720443b"
+}
+vpc_id = "vpc-063b134ae507e0d1d"
+internet_gateway_id = "igw-04b3c61ca2463edcf"
+public_subnet_ids = {
+  "a" = "subnet-07c6143bde5ff7a12"
+  "b" = "subnet-0f57256072720443b"
+}
+vpc_id = "vpc-063b134ae507e0d1d"
+olawale@DESKTOP-1SGIL4J ~/advanced-terraform/envs/dev
+ % VPC=$(terraform output -raw vpc_id)
+aws ec2 describe-subnets --filters Name=vpc-id,Values=$VPC \
+  --query 'Subnets[].[Tags[?Key==`Name`]|[0].Value,AvailabilityZone,CidrBlock,MapPublicIpOnLaunch]' --output table
+aws ec2 describe-route-tables --filters Name=vpc-id,Values=$VPC Name=tag:Name,Values='*public-rt' \
+  --query 'RouteTables[].{routes:Routes[].[DestinationCidrBlock,GatewayId],subnets:Associations[].SubnetId}' --output json
+---------------------------------------------------------------------------
+|                             DescribeSubnets                             |
++----------------------------------+-------------+---------------+--------+
+|  advanced-terraform-dev-public-a |  us-east-1a |  10.10.1.0/24 |  True  |
+|  advanced-terraform-dev-public-b |  us-east-1b |  10.10.2.0/24 |  True  |
++----------------------------------+-------------+---------------+--------+
+[
+    {
+        "routes": [
+            [
+                "10.10.0.0/16",
+                "local"
+            ],
+            [
+                "0.0.0.0/0",
+                "igw-04b3c61ca2463edcf"
+            ]
+        ],
+        "subnets": [
+            "subnet-07c6143bde5ff7a12",
+            "subnet-0f57256072720443b"
+        ]
+    }
+]
+olawale@DESKTOP-1SGIL4J ~/advanced-terraform/envs/dev
+ % gh run rerun --repo syswale/advanced-terraform "$(gh run list --repo syswale/advanced-terraform --branch refactor/envs-oidc --limit 1 --json databaseId -q '.[0].databaseId')"
+✓ Requested rerun of run 50346885468
+olawale@DESKTOP-1SGIL4J ~/advanced-terraform/envs/dev
+ % terraform plan -var='vpc_cidr=10.10.0.0/33'
+
+Planning failed. Terraform encountered an error while generating this plan.
+
+╷
+│ Error: Invalid value for variable
+│
+│   on main.tf line 5, in module "vpc":
+│    5:   cidr_block     = var.vpc_cidr
+│     ├────────────────
+│     │ var.cidr_block is "10.10.0.0/33"
+│
+│ cidr_block must be a valid IPv4 CIDR, e.g. 10.0.0.0/16.
+│
+│ This was checked by the validation rule at ../../modules/vpc/variables.tf:10,3-13.
+╵
+Releasing state lock. This may take a few moments...
+olawale@DESKTOP-1SGIL4J ~/advanced-terraform/envs/dev
+ % terraform plan -destroy        # must say 7 to destroy
+terraform destroy
+terraform state list           # empty
+aws ec2 describe-vpcs --filters Name=tag:Environment,Values=dev --query 'Vpcs[].VpcId' --output json   # []
+module.vpc.aws_vpc.this: Refreshing state... [id=vpc-063b134ae507e0d1d]
+module.vpc.aws_internet_gateway.this: Refreshing state... [id=igw-04b3c61ca2463edcf]
+module.vpc.aws_subnet.public["b"]: Refreshing state... [id=subnet-0f57256072720443b]
+module.vpc.aws_subnet.public["a"]: Refreshing state... [id=subnet-07c6143bde5ff7a12]
+module.vpc.aws_route_table.public: Refreshing state... [id=rtb-0956a4783cec1ed77]
+module.vpc.aws_route_table_association.public["a"]: Refreshing state... [id=rtbassoc-011b46e8bcc9c6cb5]
+module.vpc.aws_route_table_association.public["b"]: Refreshing state... [id=rtbassoc-00f7544ff902d579b]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following
+symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # module.vpc.aws_internet_gateway.this will be destroyed
+  - resource "aws_internet_gateway" "this" {
+      - arn      = "arn:aws:ec2:us-east-1:123456789012:internet-gateway/igw-04b3c61ca2463edcf" -> null
+      - id       = "igw-04b3c61ca2463edcf" -> null
+      - owner_id = "123456789012" -> null
+      - region   = "us-east-1" -> null
+      - tags     = {
+          - "Name" = "advanced-terraform-dev-igw"
+        } -> null
+      - tags_all = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "advanced-terraform-dev-igw"
+          - "Project"     = "advanced-terraform"
+        } -> null
+      - vpc_id   = "vpc-063b134ae507e0d1d" -> null
+    }
+
+  # module.vpc.aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:us-east-1:123456789012:route-table/rtb-0956a4783cec1ed77" -> null
+      - id               = "rtb-0956a4783cec1ed77" -> null
+      - owner_id         = "123456789012" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-04b3c61ca2463edcf"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "advanced-terraform-dev-public-rt"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "advanced-terraform-dev-public-rt"
+          - "Project"     = "advanced-terraform"
+        } -> null
+      - vpc_id           = "vpc-063b134ae507e0d1d" -> null
+    }
+
+  # module.vpc.aws_route_table_association.public["a"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-011b46e8bcc9c6cb5" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-0956a4783cec1ed77" -> null
+      - subnet_id      = "subnet-07c6143bde5ff7a12" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.public["b"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-00f7544ff902d579b" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-0956a4783cec1ed77" -> null
+      - subnet_id      = "subnet-0f57256072720443b" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_subnet.public["a"] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:123456789012:subnet/subnet-07c6143bde5ff7a12" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.10.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-07c6143bde5ff7a12" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "123456789012" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "advanced-terraform-dev-public-a"
+          - "Tier" = "public"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "advanced-terraform-dev-public-a"
+          - "Project"     = "advanced-terraform"
+          - "Tier"        = "public"
+        } -> null
+      - vpc_id                                         = "vpc-063b134ae507e0d1d" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.public["b"] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:123456789012:subnet/subnet-0f57256072720443b" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.10.2.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0f57256072720443b" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "123456789012" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "advanced-terraform-dev-public-b"
+          - "Tier" = "public"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "advanced-terraform-dev-public-b"
+          - "Project"     = "advanced-terraform"
+          - "Tier"        = "public"
+        } -> null
+      - vpc_id                                         = "vpc-063b134ae507e0d1d" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_vpc.this will be destroyed
+  - resource "aws_vpc" "this" {
+      - arn                                  = "arn:aws:ec2:us-east-1:123456789012:vpc/vpc-063b134ae507e0d1d" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.10.0.0/16" -> null
+      - default_network_acl_id               = "acl-05f9fe6485edfe18d" -> null
+      - default_route_table_id               = "rtb-054ce115993ed5407" -> null
+      - default_security_group_id            = "sg-03fbc9dc55593d036" -> null
+      - dhcp_options_id                      = "dopt-066ee1cec8a2e1897" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-063b134ae507e0d1d" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-054ce115993ed5407" -> null
+      - network_firewall_association         = [] -> null
+      - owner_id                             = "123456789012" -> null
+      - region                               = "us-east-1" -> null
+      - tags                                 = {
+          - "Name" = "advanced-terraform-dev"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "advanced-terraform-dev"
+          - "Project"     = "advanced-terraform"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 7 to destroy.
+
+Changes to Outputs:
+  - internet_gateway_id = "igw-04b3c61ca2463edcf" -> null
+  - public_subnet_ids   = {
+      - a = "subnet-07c6143bde5ff7a12"
+      - b = "subnet-0f57256072720443b"
+    } -> null
+  - vpc_id              = "vpc-063b134ae507e0d1d" -> null
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't guarantee to take exactly these actions if you run
+"terraform apply" now.
+Releasing state lock. This may take a few moments...
+module.vpc.aws_vpc.this: Refreshing state... [id=vpc-063b134ae507e0d1d]
+module.vpc.aws_internet_gateway.this: Refreshing state... [id=igw-04b3c61ca2463edcf]
+module.vpc.aws_subnet.public["a"]: Refreshing state... [id=subnet-07c6143bde5ff7a12]
+module.vpc.aws_subnet.public["b"]: Refreshing state... [id=subnet-0f57256072720443b]
+module.vpc.aws_route_table.public: Refreshing state... [id=rtb-0956a4783cec1ed77]
+module.vpc.aws_route_table_association.public["b"]: Refreshing state... [id=rtbassoc-00f7544ff902d579b]
+module.vpc.aws_route_table_association.public["a"]: Refreshing state... [id=rtbassoc-011b46e8bcc9c6cb5]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following
+symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # module.vpc.aws_internet_gateway.this will be destroyed
+  - resource "aws_internet_gateway" "this" {
+      - arn      = "arn:aws:ec2:us-east-1:123456789012:internet-gateway/igw-04b3c61ca2463edcf" -> null
+      - id       = "igw-04b3c61ca2463edcf" -> null
+      - owner_id = "123456789012" -> null
+      - region   = "us-east-1" -> null
+      - tags     = {
+          - "Name" = "advanced-terraform-dev-igw"
+        } -> null
+      - tags_all = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "advanced-terraform-dev-igw"
+          - "Project"     = "advanced-terraform"
+        } -> null
+      - vpc_id   = "vpc-063b134ae507e0d1d" -> null
+    }
+
+  # module.vpc.aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:us-east-1:123456789012:route-table/rtb-0956a4783cec1ed77" -> null
+      - id               = "rtb-0956a4783cec1ed77" -> null
+      - owner_id         = "123456789012" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-04b3c61ca2463edcf"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "advanced-terraform-dev-public-rt"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "advanced-terraform-dev-public-rt"
+          - "Project"     = "advanced-terraform"
+        } -> null
+      - vpc_id           = "vpc-063b134ae507e0d1d" -> null
+    }
+
+  # module.vpc.aws_route_table_association.public["a"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-011b46e8bcc9c6cb5" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-0956a4783cec1ed77" -> null
+      - subnet_id      = "subnet-07c6143bde5ff7a12" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.public["b"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-00f7544ff902d579b" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-0956a4783cec1ed77" -> null
+      - subnet_id      = "subnet-0f57256072720443b" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_subnet.public["a"] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:123456789012:subnet/subnet-07c6143bde5ff7a12" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.10.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-07c6143bde5ff7a12" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "123456789012" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "advanced-terraform-dev-public-a"
+          - "Tier" = "public"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "advanced-terraform-dev-public-a"
+          - "Project"     = "advanced-terraform"
+          - "Tier"        = "public"
+        } -> null
+      - vpc_id                                         = "vpc-063b134ae507e0d1d" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.public["b"] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:us-east-1:123456789012:subnet/subnet-0f57256072720443b" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.10.2.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0f57256072720443b" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "123456789012" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "advanced-terraform-dev-public-b"
+          - "Tier" = "public"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "advanced-terraform-dev-public-b"
+          - "Project"     = "advanced-terraform"
+          - "Tier"        = "public"
+        } -> null
+      - vpc_id                                         = "vpc-063b134ae507e0d1d" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_vpc.this will be destroyed
+  - resource "aws_vpc" "this" {
+      - arn                                  = "arn:aws:ec2:us-east-1:123456789012:vpc/vpc-063b134ae507e0d1d" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.10.0.0/16" -> null
+      - default_network_acl_id               = "acl-05f9fe6485edfe18d" -> null
+      - default_route_table_id               = "rtb-054ce115993ed5407" -> null
+      - default_security_group_id            = "sg-03fbc9dc55593d036" -> null
+      - dhcp_options_id                      = "dopt-066ee1cec8a2e1897" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-063b134ae507e0d1d" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-054ce115993ed5407" -> null
+      - network_firewall_association         = [] -> null
+      - owner_id                             = "123456789012" -> null
+      - region                               = "us-east-1" -> null
+      - tags                                 = {
+          - "Name" = "advanced-terraform-dev"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "advanced-terraform-dev"
+          - "Project"     = "advanced-terraform"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 7 to destroy.
+
+Changes to Outputs:
+  - internet_gateway_id = "igw-04b3c61ca2463edcf" -> null
+  - public_subnet_ids   = {
+      - a = "subnet-07c6143bde5ff7a12"
+      - b = "subnet-0f57256072720443b"
+    } -> null
+  - vpc_id              = "vpc-063b134ae507e0d1d" -> null
+
+Do you really want to destroy all resources?
+  Terraform will destroy all your managed infrastructure, as shown above.
+  There is no undo. Only 'yes' will be accepted to confirm.
+
+  Enter a value: yes
+
+module.vpc.aws_route_table_association.public["a"]: Destroying... [id=rtbassoc-011b46e8bcc9c6cb5]
+module.vpc.aws_route_table_association.public["b"]: Destroying... [id=rtbassoc-00f7544ff902d579b]
+module.vpc.aws_route_table_association.public["a"]: Destruction complete after 2s
+module.vpc.aws_route_table_association.public["b"]: Destruction complete after 2s
+module.vpc.aws_route_table.public: Destroying... [id=rtb-0956a4783cec1ed77]
+module.vpc.aws_subnet.public["b"]: Destroying... [id=subnet-0f57256072720443b]
+module.vpc.aws_subnet.public["a"]: Destroying... [id=subnet-07c6143bde5ff7a12]
+module.vpc.aws_subnet.public["b"]: Destruction complete after 1s
+module.vpc.aws_subnet.public["a"]: Destruction complete after 2s
+module.vpc.aws_route_table.public: Destruction complete after 2s
+module.vpc.aws_internet_gateway.this: Destroying... [id=igw-04b3c61ca2463edcf]
+module.vpc.aws_internet_gateway.this: Destruction complete after 1s
+module.vpc.aws_vpc.this: Destroying... [id=vpc-063b134ae507e0d1d]
+module.vpc.aws_vpc.this: Destruction complete after 1s
+Releasing state lock. This may take a few moments...
+
+Destroy complete! Resources: 7 destroyed.
+[]
