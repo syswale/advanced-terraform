@@ -1,21 +1,19 @@
-# modules/vpc/outputs.tf
-
 output "vpc_id" {
-  description = "The ID of the created VPC"
+  description = "ID of the VPC"
   value       = aws_vpc.this.id
 }
 
-output "public_subnet_1_id" {
-  description = "The ID of public subnet 1"
-  value       = aws_subnet.public_1.id
-}
-
-output "public_subnet_2_id" {
-  description = "The ID of public subnet 2"
-  value       = aws_subnet.public_2.id
+output "public_subnet_ids" {
+  description = "Public subnet IDs, keyed by the names given in public_subnets"
+  value       = { for k, s in aws_subnet.public : k => s.id }
 }
 
 output "internet_gateway_id" {
-  description = "The ID of the Internet Gateway"
+  description = "ID of the internet gateway"
   value       = aws_internet_gateway.this.id
+}
+
+output "public_route_table_id" {
+  description = "ID of the public route table"
+  value       = aws_route_table.public.id
 }

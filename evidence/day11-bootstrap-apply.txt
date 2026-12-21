@@ -1,0 +1,160 @@
+olawale@DESKTOP-1SGIL4J ~/advanced-terraform/bootstrap
+ % terraform apply
+terraform output -raw plan_role_arn; echo
+data.aws_iam_policy_document.plan: Reading...
+data.aws_iam_policy_document.plan: Read complete after 0s [id=2692854705]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following
+symbols:
+  + create
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # data.aws_iam_policy_document.trust will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "trust" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions = [
+              + "sts:AssumeRoleWithWebIdentity",
+            ]
+
+          + condition {
+              + test     = "StringEquals"
+              + values   = [
+                  + "repo:syswale/advanced-terraform:pull_request",
+                  + "repo:syswale/advanced-terraform:ref:refs/heads/main",
+                ]
+              + variable = "token.actions.githubusercontent.com:sub"
+            }
+          + condition {
+              + test     = "StringEquals"
+              + values   = [
+                  + "sts.amazonaws.com",
+                ]
+              + variable = "token.actions.githubusercontent.com:aud"
+            }
+
+          + principals {
+              + identifiers = [
+                  + (known after apply),
+                ]
+              + type        = "Federated"
+            }
+        }
+    }
+
+  # aws_iam_openid_connect_provider.github will be created
+  + resource "aws_iam_openid_connect_provider" "github" {
+      + arn             = (known after apply)
+      + client_id_list  = [
+          + "sts.amazonaws.com",
+        ]
+      + id              = (known after apply)
+      + tags_all        = {
+          + "Component" = "bootstrap"
+          + "ManagedBy" = "terraform"
+          + "Project"   = "advanced-terraform"
+        }
+      + thumbprint_list = (known after apply)
+      + url             = "https://token.actions.githubusercontent.com"
+    }
+
+  # aws_iam_role.plan will be created
+  + resource "aws_iam_role" "plan" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = (known after apply)
+      + create_date           = (known after apply)
+      + description           = "Read-only role for terraform plan in syswale/advanced-terraform CI"
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "github-advanced-terraform-plan"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = {
+          + "Component" = "bootstrap"
+          + "ManagedBy" = "terraform"
+          + "Project"   = "advanced-terraform"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # aws_iam_role_policy.plan will be created
+  + resource "aws_iam_role_policy" "plan" {
+      + id          = (known after apply)
+      + name        = "terraform-plan"
+      + name_prefix = (known after apply)
+      + policy      = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action   = "ec2:Describe*"
+                      + Effect   = "Allow"
+                      + Resource = "*"
+                      + Sid      = "ReadNetwork"
+                    },
+                  + {
+                      + Action   = "s3:ListBucket"
+                      + Effect   = "Allow"
+                      + Resource = "arn:aws:s3:::olawale-tf-state-bucket-2026"
+                      + Sid      = "ListStateBucket"
+                    },
+                  + {
+                      + Action   = "s3:GetObject"
+                      + Effect   = "Allow"
+                      + Resource = "arn:aws:s3:::olawale-tf-state-bucket-2026/envs/*"
+                      + Sid      = "ReadEnvState"
+                    },
+                  + {
+                      + Action   = [
+                          + "s3:PutObject",
+                          + "s3:DeleteObject",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = "arn:aws:s3:::olawale-tf-state-bucket-2026/envs/*/terraform.tfstate.tflock"
+                      + Sid      = "TakePlanLock"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + role        = (known after apply)
+    }
+
+Plan: 3 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + oidc_provider_arn = (known after apply)
+  + plan_role_arn     = (known after apply)
+
+Do you want to perform these actions?
+  Terraform will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: yes
+
+aws_iam_openid_connect_provider.github: Creating...
+aws_iam_openid_connect_provider.github: Creation complete after 4s [id=arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com]
+data.aws_iam_policy_document.trust: Reading...
+data.aws_iam_policy_document.trust: Read complete after 0s [id=3858462100]
+aws_iam_role.plan: Creating...
+aws_iam_role.plan: Creation complete after 1s [id=github-advanced-terraform-plan]
+aws_iam_role_policy.plan: Creating...
+aws_iam_role_policy.plan: Creation complete after 1s [id=github-advanced-terraform-plan:terraform-plan]
+Releasing state lock. This may take a few moments...
+
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+oidc_provider_arn = "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"
+plan_role_arn = "arn:aws:iam::123456789012:role/github-advanced-terraform-plan"
+arn:aws:iam::123456789012:role/github-advanced-terraform-plan

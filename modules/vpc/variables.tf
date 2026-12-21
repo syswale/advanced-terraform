@@ -1,31 +1,38 @@
-# modules/vpc/variables.tf
-
-variable "vpc_name" {
-  description = "A name for this VPC (used in tags)"
+variable "name" {
+  description = "Name prefix for every resource in this VPC"
   type        = string
 }
 
 variable "cidr_block" {
-  description = "The IP range for the whole VPC, e.g. 10.0.0.0/16"
+  description = "CIDR range for the whole VPC, e.g. 10.0.0.0/16"
   type        = string
+
+  validation {
+    condition     = can(cidrhost(var.cidr_block, 0))
+    error_message = "cidr_block must be a valid IPv4 CIDR, e.g. 10.0.0.0/16."
+  }
 }
 
-variable "public_subnet_1_cidr" {
-  description = "IP range for public subnet 1, e.g. 10.0.1.0/24"
-  type        = string
+variable "public_subnets" {
+  description = "Public subnets keyed by a short name, each with a CIDR and an availability zone"
+  type = map(object({
+    cidr = string
+    az   = string
+  }))
+
+  validation {
+    condition     = length(var.public_subnets) >= 1
+    error_message = "Define at least one public subnet."
+  }
+
+  validation {
+    condition     = alltrue([for s in values(var.public_subnets) : can(cidrhost(s.cidr, 0))])
+    error_message = "Every public subnet cidr must be a valid IPv4 CIDR."
+  }
 }
 
-variable "public_subnet_2_cidr" {
-  description = "IP range for public subnet 2, e.g. 10.0.2.0/24"
-  type        = string
-}
-
-variable "az_1" {
-  description = "Availability zone for subnet 1, e.g. us-east-1a"
-  type        = string
-}
-
-variable "az_2" {
-  description = "Availability zone for subnet 2, e.g. us-east-1b"
-  type        = string
+variable "tags" {
+  description = "Extra tags added to every resource"
+  type        = map(string)
+  default     = {}
 }
